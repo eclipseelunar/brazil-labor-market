@@ -14,6 +14,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -185,7 +186,7 @@ def grafico_premio(premio, r):
 
 def grafico_premio_uf(por_uf, r):
     fig, ax = plt.subplots(figsize=(10, 8.2))
-    fig.subplots_adjust(top=0.88, bottom=0.06)
+    fig.subplots_adjust(top=0.88, bottom=0.10)
     media = r["premio_superior_vs_medio"]
     cores = [AZUL if uf in (por_uf.index[0], por_uf.index[-1]) else CINZA_BARRA for uf in por_uf.index]
     ax.barh(por_uf.index, por_uf["premio"], color=cores, height=0.66)
@@ -213,9 +214,8 @@ def grafico_desemprego(bra, est, r):
                 textcoords="offset points", fontsize=9, color=TEXTO)
     ax.annotate(f"{br(r['deso_atual'])}%", (bra.index[-1], bra.iloc[-1]), xytext=(6, 0), textcoords="offset points",
                 va="center", fontsize=9, color=TEXTO)
-    meio = faixa.index[len(faixa) // 6]
-    ax.annotate("faixa entre o estado com menos e o com mais desemprego", (meio, faixa.loc[meio, "max"]),
-                xytext=(0, 6), textcoords="offset points", fontsize=8.5, color=TEXTO2)
+    ax.text(0.015, 0.95, "área: do estado com menos ao estado com mais desemprego", transform=ax.transAxes,
+            fontsize=8.5, color=TEXTO2, va="top")
     ax.set_ylabel("taxa de desocupação (%)")
     ax.set_ylim(0, faixa["max"].max() * 1.12)
     ax.set_xlim(bra.index[0], bra.index[-1] + pd.DateOffset(months=15))
@@ -259,6 +259,7 @@ def grafico_dispersao(cruz, r):
     xs = np.linspace(cruz["renda"].min(), cruz["renda"].max(), 50)
     ax.plot(xs, a * xs + b, color=TEXTO2, linewidth=1, linestyle="--")
     ax.set_xlabel("rendimento médio mensal real (R$)")
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, _: br(x, 0)))
     ax.set_ylabel("taxa de desocupação média no ano (%)")
     forca = "forte" if abs(r["correlacao_renda_desocupacao"]) >= 0.6 else "moderada" if abs(r["correlacao_renda_desocupacao"]) >= 0.3 else "fraca"
     sentido = "mais renda, menos desemprego" if r["correlacao_renda_desocupacao"] < 0 else "mais renda, mais desemprego"
@@ -270,12 +271,18 @@ def grafico_dispersao(cruz, r):
 # ------------------------------------------------------------------- saída
 def escrever_readme(r):
     rb = r["renda_brasil"]
+    vr = r["variacao_real_desde_inicio"]
+    simpson = ""
+    if vr["Total"] > max(vr["Superior completo"], vr["Médio completo"]):
+        simpson = (f"\n- **Paradoxo de Simpson:** a média geral subiu {br(vr['Total'], 1)}%, mas a renda de quem tem superior "
+                   f"completo ({br(vr['Superior completo'], 1)}%) e médio completo ({br(vr['Médio completo'], 1)}%) não acompanhou. "
+                   "Não é erro: mais gente passou a ter diploma, e essa mudança na composição puxa a média geral para cima.")
     texto = f"""<!-- resultados -->
 _Dados até {r['deso_atual_tri']} (desemprego) e {r['ano_renda']} (renda). Esta seção é escrita pelo `src/analise.py` a cada atualização._
 
 - **Diploma e renda:** em {r['ano_renda']}, quem tem superior completo ganhava em média **{reais(rb['Superior completo'])}** por mês, contra {reais(rb['Médio completo'])} de quem parou no ensino médio: **{br(r['premio_superior_vs_medio'], 2)} vezes mais**. Contra quem não tem instrução ({reais(rb['Sem instrução'])}), a diferença é de {br(r['premio_superior_vs_sem_instrucao'], 2)} vezes.
 - **A vantagem mudou com o tempo:** era {br(r['premio_inicio'], 2)}x em {r['ano_inicial_renda']} e está em {br(r['premio_fim'], 2)}x. O maior valor foi {br(r['premio_max'], 2)}x ({r['premio_max_ano']}) e o menor, {br(r['premio_min'], 2)}x ({r['premio_min_ano']}).
-- **Ganho real desde {r['ano_inicial_renda']}** (já descontada a inflação): superior completo {br(r['variacao_real_desde_inicio']['Superior completo'], 1)}%, médio completo {br(r['variacao_real_desde_inicio']['Médio completo'], 1)}%, sem instrução {br(r['variacao_real_desde_inicio']['Sem instrução'], 1)}%, média geral {br(r['variacao_real_desde_inicio']['Total'], 1)}%.
+- **Ganho real desde {r['ano_inicial_renda']}** (já descontada a inflação): superior completo {br(r['variacao_real_desde_inicio']['Superior completo'], 1)}%, médio completo {br(r['variacao_real_desde_inicio']['Médio completo'], 1)}%, sem instrução {br(r['variacao_real_desde_inicio']['Sem instrução'], 1)}%, média geral {br(r['variacao_real_desde_inicio']['Total'], 1)}%.{simpson}
 - **Por estado:** o diploma rende mais em **{r['premio_uf_max'][0]}** ({br(r['premio_uf_max'][1], 2)}x) e menos em **{r['premio_uf_min'][0]}** ({br(r['premio_uf_min'][1], 2)}x). A maior renda de quem tem superior completo está em {r['renda_superior_uf_max'][0]} ({reais(r['renda_superior_uf_max'][1])}).
 - **Desemprego:** **{br(r['deso_atual'])}%** no {r['deso_atual_tri']}. O pico foi {br(r['deso_pico'])}% ({r['deso_pico_tri']}), na pandemia; em 2019, a média tinha sido {br(r['deso_media_2019'])}%. O menor valor da série é {br(r['deso_min'])}% ({r['deso_min_tri']}).
 - **Diferença entre estados:** em {r['ano_deso_uf']}, {r['deso_uf_maior'][0]} teve {br(r['deso_uf_maior'][1])}% de desemprego e {r['deso_uf_menor'][0]}, {br(r['deso_uf_menor'][1])}%: {br(r['deso_uf_razao'])} vezes mais.
