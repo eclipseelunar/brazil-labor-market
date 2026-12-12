@@ -13,6 +13,15 @@ Os dados vêm direto da API do SIDRA (IBGE) e são atualizados sozinhos: todo di
 ## Principais resultados
 
 <!-- resultados -->
+_Dados até 3º trimestre 2026 (desemprego) e 2025 (renda). Esta seção é escrita pelo `src/analise.py` a cada atualização._
+
+- **Diploma e renda:** em 2025, quem tem superior completo ganhava em média **R$ 6.947** por mês, contra R$ 2.640 de quem parou no ensino médio: **2,63 vezes mais**. Contra quem não tem instrução (R$ 1.518), a diferença é de 4,58 vezes.
+- **A vantagem mudou com o tempo:** era 2,84x em 2012 e está em 2,63x. O maior valor foi 2,94x (2016) e o menor, 2,62x (2024).
+- **Ganho real desde 2012** (já descontada a inflação): superior completo -10,5%, médio completo -3,6%, sem instrução 23,9%, média geral 15,5%.
+- **Por estado:** o diploma rende mais em **PI** (3,32x) e menos em **MT** (1,90x). A maior renda de quem tem superior completo está em DF (R$ 10.356).
+- **Desemprego:** **5,2%** no 3º trimestre 2026. O pico foi 14,9% (3º trimestre 2020), na pandemia; em 2019, a média tinha sido 12,0%. O menor valor da série é 5,1% (4º trimestre 2025).
+- **Diferença entre estados:** em 2025, PE teve 10,2% de desemprego e SC, 2,4%: 4,2 vezes mais.
+- **Renda x desemprego:** a correlação entre os estados é **-0,34** (2025).
 <!-- /resultados -->
 
 ## Gráficos

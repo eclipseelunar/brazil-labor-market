@@ -1,0 +1,63 @@
+{
+  "ano_renda": 2025,
+  "ano_inicial_renda": 2012,
+  "renda_brasil": {
+    "Sem instrução": 1518.0,
+    "Fundamental incompleto": 1915.0,
+    "Fundamental completo": 2228.0,
+    "Médio incompleto": 2154.0,
+    "Médio completo": 2640.0,
+    "Superior incompleto": 3186.0,
+    "Superior completo": 6947.0,
+    "Total": 3560.0
+  },
+  "premio_superior_vs_medio": 2.631439393939394,
+  "premio_superior_vs_sem_instrucao": 4.576416337285902,
+  "premio_inicio": 2.8360116873630385,
+  "premio_fim": 2.631439393939394,
+  "premio_max": 2.943921568627451,
+  "premio_max_ano": 2016,
+  "premio_min": 2.6155651153695736,
+  "premio_min_ano": 2024,
+  "variacao_real_desde_inicio": {
+    "Sem instrução": 23.918367346938773,
+    "Fundamental incompleto": 7.16284275321768,
+    "Fundamental completo": 3.6761284318287624,
+    "Médio incompleto": 11.145510835913308,
+    "Médio completo": -3.5792549306062793,
+    "Superior incompleto": -12.998361551064995,
+    "Superior completo": -10.534449452672245,
+    "Total": 15.471942912747316
+  },
+  "premio_uf_max": [
+    "PI",
+    3.320940404592674
+  ],
+  "premio_uf_min": [
+    "MT",
+    1.9018461538461537
+  ],
+  "renda_superior_uf_max": [
+    "DF",
+    10356.0
+  ],
+  "deso_atual": 5.2,
+  "deso_atual_tri": "3º trimestre 2026",
+  "deso_pico": 14.9,
+  "deso_pico_tri": "3º trimestre 2020",
+  "deso_min": 5.1,
+  "deso_min_tri": "4º trimestre 2025",
+  "deso_media_2019": 11.975,
+  "ano_deso_uf": 2025,
+  "deso_uf_menor": [
+    "SC",
+    2.425
+  ],
+  "deso_uf_maior": [
+    "PE",
+    10.2
+  ],
+  "deso_uf_razao": 4.206185567010309,
+  "ano_cruzamento": 2025,
+  "correlacao_renda_desocupacao": -0.34286148916613246
+}
